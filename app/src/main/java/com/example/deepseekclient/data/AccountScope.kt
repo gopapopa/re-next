@@ -44,7 +44,35 @@ class AccountRotator(private val sessions: DeepSeekAuthSessionStore) {
 /** Plain (non-secret) map `chat session id -> account id` so a chat keeps running under the account that owns it. */
 class SessionAccountMap(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences("deepseek_session_accounts", Context.MODE_PRIVATE)
+    private val subAgentPrefs = context.applicationContext.getSharedPreferences("deepseek_subagent_sessions", Context.MODE_PRIVATE)
     private val lock = Any()
+
+    /** Marks a server session as a subagent chat and assigns a stable label like `SUBAGENT 1`. */
+    fun markSubAgent(sessionId: String): String {
+        if (sessionId.isBlank()) return "SUBAGENT"
+        synchronized(lock) {
+            subAgentPrefs.getString(sessionId, null)?.let { return it }
+            val next = (subAgentPrefs.getInt(KEY_SUBAGENT_COUNTER, 0) + 1).coerceAtLeast(1)
+            val label = "SUBAGENT $next"
+            val editor = subAgentPrefs.edit()
+                .putInt(KEY_SUBAGENT_COUNTER, next)
+                .putString(sessionId, label)
+            val keys = subAgentPrefs.all.keys.filter { it != KEY_SUBAGENT_COUNTER }
+            if (keys.size > MAX_ENTRIES) {
+                keys.take(keys.size - MAX_ENTRIES + 1).forEach { if (it != sessionId) editor.remove(it) }
+            }
+            editor.apply()
+            return label
+        }
+    }
+
+    fun isSubAgentSession(sessionId: String): Boolean = synchronized(lock) {
+        sessionId.isNotBlank() && subAgentPrefs.contains(sessionId)
+    }
+
+    fun subAgentLabel(sessionId: String): String? = synchronized(lock) {
+        sessionId.takeIf { it.isNotBlank() }?.let { subAgentPrefs.getString(it, null) }
+    }
 
     fun get(sessionId: String): String? = synchronized(lock) {
         sessionId.takeIf { it.isNotBlank() }?.let { prefs.getString(it, null) }
@@ -65,7 +93,10 @@ class SessionAccountMap(context: Context) {
 
     fun remove(sessionId: String) {
         if (sessionId.isBlank()) return
-        synchronized(lock) { prefs.edit().remove(sessionId).apply() }
+        synchronized(lock) {
+            prefs.edit().remove(sessionId).apply()
+            subAgentPrefs.edit().remove(sessionId).apply()
+        }
     }
 
     fun removeAccount(accountId: String) {
@@ -82,5 +113,6 @@ class SessionAccountMap(context: Context) {
 
     private companion object {
         const val MAX_ENTRIES = 2_000
+        const val KEY_SUBAGENT_COUNTER = "__subagent_counter__"
     }
 }

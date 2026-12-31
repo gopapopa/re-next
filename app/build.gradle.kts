@@ -11,8 +11,15 @@ android {
         applicationId = "com.example.deepseekclient"
         minSdk = 26
         targetSdk = 36
-        versionCode = 10
-        versionName = "0.10.0"
+        versionCode = System.getenv("RE_SEEK_VERSION_CODE")
+            ?.trim()
+            ?.toIntOrNull()
+            ?.takeIf { it > 0 }
+            ?: 10
+        versionName = System.getenv("RE_SEEK_VERSION_NAME")
+            ?.trim()
+            ?.takeIf { it.isNotEmpty() }
+            ?: "0.10.0"
         ndk {
             abiFilters += listOf("arm64-v8a")
         }

@@ -434,8 +434,9 @@ class ChatViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch {
             if (sessionList.isEmpty()) {
                 val cached = withContext(Dispatchers.IO) { localChatCache.loadSessions() }
-                if (cached.isNotEmpty() && sessionList.isEmpty()) {
-                    sessionList.addAll(cached)
+                val visibleCached = filterVisibleSessions(cached)
+                if (visibleCached.isNotEmpty() && sessionList.isEmpty()) {
+                    sessionList.addAll(visibleCached)
                     sessionsLoadedOnce = true
                 }
             }
@@ -1956,13 +1957,17 @@ class ChatViewModel(private val container: AppContainer) : ViewModel() {
         asciiRippleTrigger++
     }
 
+    private fun filterVisibleSessions(items: List<ChatSession>): List<ChatSession> =
+        items.filterNot { container.sessionAccounts.isSubAgentSession(it.id) }
+
     fun loadSessionsPage(append: Boolean) {
         if (account?.authenticated != true) {
             if (!append && sessionList.isEmpty()) {
                 viewModelScope.launch {
                     val cached = withContext(Dispatchers.IO) { localChatCache.loadSessions() }
-                    if (cached.isNotEmpty() && sessionList.isEmpty()) {
-                        sessionList.addAll(cached)
+                    val visibleCached = filterVisibleSessions(cached)
+                    if (visibleCached.isNotEmpty() && sessionList.isEmpty()) {
+                        sessionList.addAll(visibleCached)
                         sessionsLoadedOnce = true
                     }
                 }
@@ -1979,9 +1984,9 @@ class ChatViewModel(private val container: AppContainer) : ViewModel() {
                     cursorUpdatedAt = cursor?.updatedAt
                 )
                 if (!append) sessionList.clear()
-                sessionList.addAll(page.sessions)
+                sessionList.addAll(filterVisibleSessions(page.sessions))
                 val activeSession = session
-                if (!append && activeSession != null) {
+                if (!append && activeSession != null && !container.sessionAccounts.isSubAgentSession(activeSession.id)) {
                     val idx = sessionList.indexOfFirst { it.id == activeSession.id }
                     if (idx < 0) {
                         sessionList.add(0, activeSession)
@@ -1998,9 +2003,10 @@ class ChatViewModel(private val container: AppContainer) : ViewModel() {
                 }
             } catch (e: Exception) {
                 val cached = withContext(Dispatchers.IO) { localChatCache.loadSessions() }
-                if (!append && cached.isNotEmpty()) {
+                val visibleCached = filterVisibleSessions(cached)
+                if (!append && visibleCached.isNotEmpty()) {
                     sessionList.clear()
-                    sessionList.addAll(cached)
+                    sessionList.addAll(visibleCached)
                     sessionsLoadedOnce = true
                     sessionsHasMore = false
                     sessionsError = null

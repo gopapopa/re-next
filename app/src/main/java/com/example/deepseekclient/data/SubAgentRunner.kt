@@ -117,8 +117,9 @@ class SubAgentRunner(
         onProgress: ((SubAgentProgress) -> Unit)?
     ): Outcome {
         val session = chatRepo.createSession()
+        val subAgentLabel = sessionAccounts.markSubAgent(session.id)
         sessionAccounts.put(session.id, accountId ?: sessions?.activeAccountId().orEmpty())
-        var current = session
+        var current = session.copy(title = subAgentLabel)
         var outgoing = context.directive + "\n\n[Запрос пользователя]\n" + task
         val guard = AgentLoopGuard(maxDuplicateSteps = MAX_DUPLICATE_STREAK)
         var steps = 0
@@ -127,7 +128,7 @@ class SubAgentRunner(
 
         while (true) {
             steps++
-            onProgress?.invoke(SubAgentProgress(step = steps, tool = null, title = "шаг $steps"))
+            onProgress?.invoke(SubAgentProgress(step = steps, tool = null, title = "$subAgentLabel · шаг $steps"))
             var raw = ""
             var responseId: Int? = null
             chatRepo.sendReduced(
