@@ -46,7 +46,7 @@ object ChatExporter {
     fun markdown(doc: ChatExportDocument): String = buildString {
         appendLine("# ${doc.title.ifBlank { "Чат" }}")
         appendLine()
-        appendLine("_Экспортировано ${formatTimestamp(doc.exportedAtMs)} · Re:seek_")
+        appendLine("_Экспортировано ${formatTimestamp(doc.exportedAtMs)} · re-next_")
         appendLine()
         if (doc.messages.isEmpty()) {
             appendLine("_(пустой чат)_")
@@ -96,7 +96,7 @@ object ChatExporter {
 
     fun json(doc: ChatExportDocument): String {
         val root = JSONObject()
-            .put("format", "reseek-chat-export")
+            .put("format", "renext-chat-export")
             .put("version", 1)
             .put("title", doc.title)
             .put("session_id", doc.sessionId ?: JSONObject.NULL)
@@ -158,7 +158,7 @@ details summary{cursor:pointer;color:#666;font-size:.85rem}details pre{white-spa
 ul.tools{list-style:none;padding:0;margin:6px 0}ul.tools li{font-size:.85rem;color:#444;margin:4px 0}ul.tools li.err{color:#b00}ul.tools pre{white-space:pre-wrap;background:#f7f7f7;padding:6px;border-radius:6px;font-size:.78rem}
 </style></head><body>
 <h1>${esc(doc.title.ifBlank { "Чат" })}</h1>
-<div class="meta">Экспортировано ${formatTimestamp(doc.exportedAtMs)} · Re:seek</div>
+<div class="meta">Экспортировано ${formatTimestamp(doc.exportedAtMs)} · re-next</div>
 $body
 </body></html>
 """

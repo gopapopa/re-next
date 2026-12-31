@@ -44,7 +44,7 @@ class ShizukuPhoneBridge(context: Context) {
     )
         .daemon(false)
         .processNameSuffix("shizuku_shell")
-        .tag("reseek_shizuku_shell")
+        .tag("renext_shizuku_shell")
         .debuggable(BuildConfig.DEBUG)
         .version(BuildConfig.VERSION_CODE)
 
@@ -81,7 +81,7 @@ class ShizukuPhoneBridge(context: Context) {
             runCatching { Shizuku.requestPermission(SHIZUKU_PERMISSION_REQUEST_CODE) }
             return@withContext fail(
                 toolName,
-                "Нет разрешения Shizuku. Подтвердите запрос доступа для Re:seek в Shizuku и повторите."
+                "Нет разрешения Shizuku. Подтвердите запрос доступа для re-next в Shizuku и повторите."
             )
         }
 
@@ -289,7 +289,7 @@ class ShizukuPhoneBridge(context: Context) {
         mainHandler.post {
             runCatching {
                 val cm = appContext.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                cm?.setPrimaryClip(ClipData.newPlainText("reseek", value))
+                cm?.setPrimaryClip(ClipData.newPlainText("renext", value))
             }
             done.complete(Unit)
         }
@@ -321,6 +321,6 @@ class ShizukuPhoneBridge(context: Context) {
     companion object {
         const val CONNECTOR_ID = "shizuku_adb"
         const val SHIZUKU_PERMISSION_REQUEST_CODE = 4201
-        private const val DUMP_PATH = "/data/local/tmp/reseek_ui.xml"
+        private const val DUMP_PATH = "/data/local/tmp/renext_ui.xml"
     }
 }

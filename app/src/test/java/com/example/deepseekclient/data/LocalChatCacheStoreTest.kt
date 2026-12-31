@@ -12,7 +12,7 @@ import java.nio.file.Files
 class LocalChatCacheStoreTest {
     @Test
     fun savesLoadsOfflineHistoryMirrorsMarkdownAndBuildsIndex() {
-        val dir = Files.createTempDirectory("reseek_chats_test").toFile()
+        val dir = Files.createTempDirectory("renext_chats_test").toFile()
         try {
             val store = LocalChatCacheStore(dir)
             val sess = ChatSession(

@@ -13,7 +13,7 @@ Security fixes are applied to the latest release on `main`.
 
 Please **do not** open a public issue for security problems.
 
-Report privately via [GitHub Security Advisories](https://github.com/Bebrazui/Re-Seek/security/advisories/new). Include:
+Report privately via [GitHub Security Advisories](https://github.com/gopapopa/re-next/security/advisories/new). Include:
 
 - affected version and commit;
 - steps to reproduce or a proof of concept;
@@ -30,11 +30,11 @@ In scope:
 - `json:tool` parsing, prompt-injection and `UNTRUSTED_DATA` isolation;
 - connector host allowlists, `shizuku_adb` local bridge boundary, and pack import;
 - Alpine `proot` file boundaries, `TarGzExtractor`, and artifact preview sandboxing;
-- update/release integrity (`Re-seek-*.apk.sha256`).
+- update/release integrity (`re-next-*.apk.sha256`).
 
 Out of scope:
 
 - vulnerabilities in the official DeepSeek service or APK;
-- issues that require a rooted device or a compromised local environment, unless Re:seek itself crosses a boundary;
+- issues that require a rooted device or a compromised local environment, unless re-next itself crosses a boundary;
 - missing security headers on third-party connector endpoints;
 - social engineering or denial of service against the upstream API.

@@ -176,7 +176,7 @@ class AgentImprovementsTest {
         assertTrue(md.contains("`shell` — ls"))
         assertTrue(md.contains("<details>"))
         val json = JSONObject(ChatExporter.render(ChatExportFormat.JSON, doc))
-        assertEquals("reseek-chat-export", json.getString("format"))
+        assertEquals("renext-chat-export", json.getString("format"))
         assertEquals(2, json.getJSONArray("messages").length())
         assertEquals("shell", json.getJSONArray("messages").getJSONObject(1).getJSONArray("tools").getJSONObject(0).getString("tool"))
         val html = ChatExporter.render(ChatExportFormat.HTML, doc)

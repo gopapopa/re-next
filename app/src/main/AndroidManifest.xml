@@ -32,7 +32,7 @@
         android:name=".DeepSeekApplication"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
-        android:label="Re:seek"
+        android:label="re-next"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="false"
@@ -50,7 +50,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="reseek" android:host="run" />
+                <data android:scheme="renext" android:host="run" />
             </intent-filter>
         </activity>
 
@@ -68,15 +68,15 @@
         </receiver>
 
         <receiver
-            android:name=".widget.ReSeekWidgetProvider"
+            android:name=".widget.ReNextWidgetProvider"
             android:exported="false"
-            android:label="Re:seek">
+            android:label="re-next">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/reseek_widget_info" />
+                android:resource="@xml/renext_widget_info" />
         </receiver>
 
         <activity
@@ -94,20 +94,20 @@
         </activity>
 
         <service
-            android:name=".assist.ReSeekVoiceInteractionService"
+            android:name=".assist.ReNextVoiceInteractionService"
             android:exported="true"
-            android:label="Re:seek"
+            android:label="re-next"
             android:permission="android.permission.BIND_VOICE_INTERACTION">
             <meta-data
                 android:name="android.voice_interaction"
-                android:resource="@xml/reseek_voice_interaction" />
+                android:resource="@xml/renext_voice_interaction" />
             <intent-filter>
                 <action android:name="android.service.voice.VoiceInteractionService" />
             </intent-filter>
         </service>
 
         <service
-            android:name=".assist.ReSeekVoiceInteractionSessionService"
+            android:name=".assist.ReNextVoiceInteractionSessionService"
             android:exported="false"
             android:permission="android.permission.BIND_VOICE_INTERACTION" />
 

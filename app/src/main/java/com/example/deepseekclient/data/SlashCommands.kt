@@ -94,7 +94,7 @@ object SlashCommands {
     }
 
     fun automationPromptDirective(): String = """
-        [AUTOMATION] Create, inspect, or delete a scheduled rule in Re:seek (WorkManager/AlarmManager, no persistent background service).
+        [AUTOMATION] Create, inspect, or delete a scheduled rule in re-next (WorkManager/AlarmManager, no persistent background service).
         Always use exact fence ```json:tool (NOT plain ```json) and stop immediately after closing ```:
         ```json:tool
         {"tool":"automation.create","title":"...","prompt":"...","schedule_type":"daily","hour":9,"minute":0,"search":true,"thinking":false,"agent":false}

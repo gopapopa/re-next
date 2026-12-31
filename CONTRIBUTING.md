@@ -1,11 +1,11 @@
-# Contributing to Re:seek
+# Contributing to re-next
 
-Thanks for your interest in improving Re:seek. Bug reports, fixes, connector packs, docs, and translations are welcome.
+Thanks for your interest in improving re-next. Bug reports, fixes, connector packs, docs, and translations are welcome.
 
 ## Ways to contribute
 
-- **Report a bug:** open a [Bug report](https://github.com/Bebrazui/Re-Seek/issues/new/choose) with version, device, Android version, and redacted logs.
-- **Suggest a feature:** start a [Feature request](https://github.com/Bebrazui/Re-Seek/issues/new/choose) or a [Discussion](https://github.com/Bebrazui/Re-Seek/discussions).
+- **Report a bug:** open a [Bug report](https://github.com/gopapopa/re-next/issues/new/choose) with version, device, Android version, and redacted logs.
+- **Suggest a feature:** start a [Feature request](https://github.com/gopapopa/re-next/issues/new/choose) or a [Discussion](https://github.com/gopapopa/re-next/discussions).
 - **Send a pull request:** keep changes focused; one topic per PR.
 - **Share a connector pack or skill:** open a Discussion or PR with the manifest and a short description.
 - **Improve docs / translations:** README, `README.ru.md`, protocol docs, and UI strings.

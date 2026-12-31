@@ -216,7 +216,7 @@ class AutomationWorker(
     }
 
     private companion object {
-        const val CHANNEL_ID = "reseek_automations"
+        const val CHANNEL_ID = "renext_automations"
         const val MAX_PRECHECK_BYTES = 131_072L
         /** Loop guard (not a step limit): consecutive steps that only repeated seen outputs before stopping. */
         const val MAX_DUPLICATE_STREAK = 4

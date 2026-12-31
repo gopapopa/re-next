@@ -97,7 +97,7 @@ import com.example.deepseekclient.ui.MarkdownContent
 import com.example.deepseekclient.ui.ThemeTokens
 import com.example.deepseekclient.ui.deepUpgrade
 import com.example.deepseekclient.ui.tr
-import com.example.deepseekclient.widget.ReSeekWidgetActions
+import com.example.deepseekclient.widget.ReNextWidgetActions
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
@@ -157,7 +157,7 @@ class AssistOverlayActivity : ComponentActivity() {
                 putExtra(EXTRA_OPEN_SESSION_ID, sessionId)
             }
             if (!widgetAction.isNullOrBlank()) {
-                putExtra(ReSeekWidgetActions.EXTRA_ACTION, widgetAction)
+                putExtra(ReNextWidgetActions.EXTRA_ACTION, widgetAction)
             }
         }
         startActivity(intent)
@@ -184,7 +184,7 @@ class AssistOverlayActivity : ComponentActivity() {
     }
 
     companion object {
-        const val EXTRA_OPEN_SESSION_ID = "reseek_open_session_id"
+        const val EXTRA_OPEN_SESSION_ID = "renext_open_session_id"
     }
 }
 
@@ -431,7 +431,7 @@ internal fun AssistOverlayContent(
                 )
         )
 
-        // Signature Re:seek curved perspective wireframe mesh with dual travelling waves.
+        // Signature re-next curved perspective wireframe mesh with dual travelling waves.
         if (meshProgress.value in 0.001f..0.996f) {
             DeformingMeshReveal(
                 progress = meshProgress.value,
@@ -481,7 +481,7 @@ internal fun AssistOverlayContent(
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Text(
-                            text = "re:seek",
+                            text = "re-next",
                             color = du.textMuted,
                             style = MaterialTheme.typography.labelMedium.copy(
                                 fontFamily = FontFamily.Monospace,
@@ -699,7 +699,7 @@ internal fun AssistOverlayContent(
 
                         if (!streaming && prompt.isBlank() && attachedFileId == null) {
                             IconButton(
-                                onClick = { onOpenFullApp(null, ReSeekWidgetActions.ACTION_TEMP_CHAT) },
+                                onClick = { onOpenFullApp(null, ReNextWidgetActions.ACTION_TEMP_CHAT) },
                                 modifier = Modifier.size(34.dp)
                             ) {
                                 Icon(
@@ -717,7 +717,7 @@ internal fun AssistOverlayContent(
                                     .size(34.dp)
                                     .clip(RoundedCornerShape(ThemeTokens.RadiusMd))
                                     .clickable {
-                                        onOpenFullApp(null, ReSeekWidgetActions.ACTION_LIVE_VOICE)
+                                        onOpenFullApp(null, ReNextWidgetActions.ACTION_LIVE_VOICE)
                                     }
                             ) {
                                 Box(contentAlignment = Alignment.Center) {

@@ -367,7 +367,7 @@ fun ChatDrawerContent(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "Re:seek",
+                    text = "re-next",
                     color = du.textPrimary,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
@@ -932,7 +932,7 @@ fun EmptyChatStage(
         verticalArrangement = Arrangement.Center
     ) {
         val showStaticLogo = anchor?.splashHoldingLogo != true
-        ReSeekLogoMark(
+        ReNextLogoMark(
             progress = 1f,
             width = 38.dp,
             height = 44.dp,

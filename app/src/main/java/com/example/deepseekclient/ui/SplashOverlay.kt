@@ -37,7 +37,7 @@ import androidx.compose.ui.util.lerp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** Coordinates of the resting Re:seek logo on EmptyChatStage so SplashOverlay can fly into it. */
+/** Coordinates of the resting re-next logo on EmptyChatStage so SplashOverlay can fly into it. */
 @Stable
 class SplashLogoAnchor {
     var targetCenter by mutableStateOf<Offset?>(null)
@@ -48,9 +48,9 @@ class SplashLogoAnchor {
 
 val LocalSplashLogoAnchor = compositionLocalOf<SplashLogoAnchor?> { null }
 
-/** Shared Re:seek stroke mark used in both launch splash and empty chat screen. */
+/** Shared re-next stroke mark used in both launch splash and empty chat screen. */
 @Composable
-fun ReSeekLogoMark(
+fun ReNextLogoMark(
     progress: Float = 1f,
     width: Dp = 74.dp,
     height: Dp = 86.dp,
@@ -202,7 +202,7 @@ fun SplashOverlay(
                     .background(du.bgPage)
             )
 
-            ReSeekLogoMark(
+            ReNextLogoMark(
                 progress = drawProgress.value,
                 width = startW,
                 height = startH,
