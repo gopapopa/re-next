@@ -379,9 +379,7 @@ fun ChatScreen(
     BackHandler(enabled = drawerState.isOpen && !showSettingsDialog) {
         scope.launch { drawerState.close() }
     }
-    BackHandler(enabled = showSettingsDialog) {
-        showSettingsDialog = false
-    }
+    // System back inside Settings is handled by SettingsScreen itself so changes are saved before closing.
     BackHandler(enabled = showConnectorsPage) {
         showConnectorsPage = false
     }
@@ -1050,6 +1048,30 @@ fun ChatScreen(
                     )
                     showSettingsDialog = false
                     settingsInitialSection = null
+                },
+                onAutoSave = { autoApprove, timeoutSec, language, memory, autoMemory, photoMode, fileMode, pickers, uiScale, appLang, economyEnabled, concise, limitsEnabled, limit5h, limitDaily, limitMonthly, toolDelayMs, autoExpandThinking, subAgents, accountRotation ->
+                    viewModel.saveSettings(
+                        autoApprove = autoApprove,
+                        timeoutSec = timeoutSec,
+                        language = language,
+                        memory = memory,
+                        autoMemory = autoMemory,
+                        photoMode = photoMode,
+                        fileMode = fileMode,
+                        pickers = pickers,
+                        uiScale = uiScale,
+                        appLanguage = appLang,
+                        economyEnabled = economyEnabled,
+                        concise = concise,
+                        limitsEnabled = limitsEnabled,
+                        limit5h = limit5h,
+                        limitDaily = limitDaily,
+                        limitMonthly = limitMonthly,
+                        toolDelayMs = toolDelayMs,
+                        autoExpandThinking = autoExpandThinking,
+                        subAgents = subAgents,
+                        accountRotation = accountRotation
+                    )
                 },
                 onDismiss = {
                     showSettingsDialog = false

@@ -2842,6 +2842,28 @@ fun DeepUpgradeSettingsScreen(
         subAgents: Boolean,
         accountRotation: Boolean
     ) -> Unit,
+    onAutoSave: (
+        autoApprove: Boolean,
+        timeoutSec: Int,
+        language: String,
+        memory: String,
+        autoMemory: Boolean,
+        photoMode: String,
+        fileMode: String,
+        pickers: List<CustomPickerConfig>,
+        uiScale: Float,
+        appLanguage: AppLanguage,
+        economyEnabled: Boolean,
+        concise: Boolean,
+        limitsEnabled: Boolean,
+        limit5h: Long,
+        limitDaily: Long,
+        limitMonthly: Long,
+        toolDelayMs: Int,
+        autoExpandThinking: Boolean,
+        subAgents: Boolean,
+        accountRotation: Boolean
+    ) -> Unit = { _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ -> },
     onDismiss: () -> Unit
 ) {
     val du = MaterialTheme.deepUpgrade
@@ -2881,8 +2903,70 @@ fun DeepUpgradeSettingsScreen(
     var customPickersDraft by remember(initialCustomPickers) { mutableStateOf(initialCustomPickers) }
     var addPickerForKind by remember { mutableStateOf<PickerTargetKind?>(null) }
 
-    BackHandler(enabled = selectedSection != null) {
-        selectedSection = null
+    val saveCurrentSettings = { closeAfter: Boolean ->
+        val parsedTimeout = (timeoutDraft.toIntOrNull() ?: initialTimeoutSec).coerceIn(5, 600)
+        val saver = if (closeAfter) onSave else onAutoSave
+        saver(
+            autoApprove,
+            parsedTimeout,
+            languageDraft,
+            memoryDraft,
+            autoMemoryDraft,
+            photoModeDraft,
+            fileModeDraft,
+            customPickersDraft,
+            uiScaleDraft,
+            appLanguageDraft,
+            economyDraft,
+            conciseDraft,
+            limitsEnabledDraft,
+            parseLimitDraft(limit5hDraft, initialTokenLimit5h),
+            parseLimitDraft(limitDailyDraft, initialTokenLimitDaily),
+            parseLimitDraft(limitMonthlyDraft, initialTokenLimitMonthly),
+            toolDelayDraft,
+            autoExpandThinkingDraft,
+            subAgentsDraft,
+            accountRotationDraft
+        )
+    }
+
+    var autoSaveArmed by remember { mutableStateOf(false) }
+    LaunchedEffect(
+        autoApprove,
+        timeoutDraft,
+        languageDraft,
+        memoryDraft,
+        autoMemoryDraft,
+        photoModeDraft,
+        fileModeDraft,
+        customPickersDraft,
+        uiScaleDraft,
+        appLanguageDraft,
+        economyDraft,
+        conciseDraft,
+        limitsEnabledDraft,
+        limit5hDraft,
+        limitDailyDraft,
+        limitMonthlyDraft,
+        toolDelayDraft,
+        autoExpandThinkingDraft,
+        subAgentsDraft,
+        accountRotationDraft
+    ) {
+        if (!autoSaveArmed) {
+            autoSaveArmed = true
+            return@LaunchedEffect
+        }
+        saveCurrentSettings(false)
+    }
+
+    BackHandler(enabled = true) {
+        if (selectedSection != null) {
+            saveCurrentSettings(false)
+            selectedSection = null
+        } else {
+            saveCurrentSettings(true)
+        }
     }
 
     LaunchedEffect(selectedSection) {
@@ -2908,37 +2992,13 @@ fun DeepUpgradeSettingsScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                val saveCurrentSettings = {
-                    val parsedTimeout = (timeoutDraft.toIntOrNull() ?: initialTimeoutSec).coerceIn(5, 600)
-                    onSave(
-                        autoApprove,
-                        parsedTimeout,
-                        languageDraft,
-                        memoryDraft,
-                        autoMemoryDraft,
-                        photoModeDraft,
-                        fileModeDraft,
-                        customPickersDraft,
-                        uiScaleDraft,
-                        appLanguageDraft,
-                        economyDraft,
-                        conciseDraft,
-                        limitsEnabledDraft,
-                        parseLimitDraft(limit5hDraft, initialTokenLimit5h),
-                        parseLimitDraft(limitDailyDraft, initialTokenLimitDaily),
-                        parseLimitDraft(limitMonthlyDraft, initialTokenLimitMonthly),
-                        toolDelayDraft,
-                        autoExpandThinkingDraft,
-                        subAgentsDraft,
-                        accountRotationDraft
-                    )
-                }
                 IconButton(
                     onClick = {
                         if (selectedSection != null) {
+                            saveCurrentSettings(false)
                             selectedSection = null
                         } else {
-                            saveCurrentSettings()
+                            saveCurrentSettings(true)
                         }
                     },
                     modifier = Modifier.size(36.dp)
