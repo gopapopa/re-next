@@ -53,15 +53,17 @@ jobs:
           retention-days: 30
 
       - name: Decode release keystore (if configured)
-        if: ${{ secrets.RE_SEEK_KEYSTORE_BASE64 != '' }}
         env:
           KEYSTORE_BASE64: ${{ secrets.RE_SEEK_KEYSTORE_BASE64 }}
         run: |
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-          echo "RE_SEEK_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "RE_SEEK_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "HAS_RELEASE_KEYSTORE=true" >> "$GITHUB_ENV"
+          fi
 
       - name: Build Release APK (if keystore configured)
-        if: ${{ secrets.RE_SEEK_KEYSTORE_BASE64 != '' }}
+        if: env.HAS_RELEASE_KEYSTORE == 'true'
         env:
           RE_SEEK_KEYSTORE_PASSWORD: ${{ secrets.RE_SEEK_KEYSTORE_PASSWORD }}
           RE_SEEK_KEY_ALIAS: ${{ secrets.RE_SEEK_KEY_ALIAS }}
@@ -69,7 +71,7 @@ jobs:
         run: ./gradlew assembleRelease --no-daemon --stacktrace
 
       - name: Upload Release APK
-        if: ${{ secrets.RE_SEEK_KEYSTORE_BASE64 != '' }}
+        if: env.HAS_RELEASE_KEYSTORE == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: re-next-release-apk
