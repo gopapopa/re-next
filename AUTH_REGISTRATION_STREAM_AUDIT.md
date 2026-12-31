@@ -1,6 +1,6 @@
 # DeepSeek Android (`2.10.1`–`2.10.4`) — аудит авторизации, шифрования и SSE
 
-> Итоговый технический аудит auth/stream слоёв официального APK `com.deepseek.chat` (`2.10.1` / `304`, паритет подтверждён на `2.10.4` / `310`) и их реализации в клиенте **Re:seek**. Секреты, реальные токены, cookies и device ID в документ не включаются.
+> Итоговый технический аудит auth/stream слоёв официального APK `com.deepseek.chat` (`2.10.1` / `304`, паритет подтверждён на `2.10.4` / `310`) и их реализации в клиенте **re-next**. Секреты, реальные токены, cookies и device ID в документ не включаются.
 
 ## 1. Архитектура авторизации
 
@@ -31,7 +31,7 @@
 
 - Бизнес-payload ответа: `UsersLoginResponseBizData` (`r2c` / `p2c`) содержит `user` (`ServerUserInfo`, `p7a` / `n7a` — поля `token`, `id`, email/mobile, статус) и опциональный `mfa_ticket`.
 - В официальном APK аккаунт (`rk6`) хранится в MMKV под ключом `key_user_info` (`zw` / `x5`), откуда `y7a` читает `Authorization: Bearer <token>`.
-- В **Re:seek** токен и `mfa_ticket` шифруются в Android Keystore (`AES-256-GCM`, `allowBackup=false`), `DeepSeekTransport` ограничивает передачу `Bearer` хостом `chat.deepseek.com` и очищает хранилище + cookies при выходе.
+- В **re-next** токен и `mfa_ticket` шифруются в Android Keystore (`AES-256-GCM`, `allowBackup=false`), `DeepSeekTransport` ограничивает передачу `Bearer` хостом `chat.deepseek.com` и очищает хранилище + cookies при выходе.
 - `x-auth-token` в декомпилированном коде принадлежит только ByteDance/APM телеметрии и не используется в chat API.
 
 ## 3. `GuestPow` и `RequestBodyEncryption`
@@ -44,12 +44,12 @@
 - `g0.java` переключает ответ `text/event-stream` в потоковый коллектор `kv1.A` с heartbeat-таймаутом из `x-ds-sse-heartbeat-timeout-secs` (по умолчанию 10 с).
 - Парсер распознаёт строки `event: ` и `data: `, диспатчит каждый `data:` кадр сразу и сбрасывает имя события; пустые строки, комментарии, `id` и `retry` игнорируются.
 - Именованные события:
-  - **обрабатываются в Re:seek (`DeepSeekChatEvents.kt`):** `ready`, `title`, `toast`, `close`, `finish`;
-  - **присутствуют в схеме APK (`cy1.a`), но в Re:seek не используются** (уходят в `DeepSeekChatEvent.Other`): `hint`, `update_chat_status`, `update_session`, `update_parent_message`, `update_file`, `check_client_update`, `auto_tts_capability`.
+  - **обрабатываются в re-next (`DeepSeekChatEvents.kt`):** `ready`, `title`, `toast`, `close`, `finish`;
+  - **присутствуют в схеме APK (`cy1.a`), но в re-next не используются** (уходят в `DeepSeekChatEvent.Other`): `hint`, `update_chat_status`, `update_session`, `update_parent_message`, `update_file`, `check_client_update`, `auto_tts_capability`.
 - Безымянные кадры — `DeltaCommand` (`p`, `o`, `v`) с операциями `SET`, `APPEND`, `BATCH` (`aad.H`). `BATCH` наследует `p` и `o` (default `SET`).
 - `response/fragments` разделяет `THINK`, `SEARCH` / `TOOL_SEARCH` и `RESPONSE` / `TEMPLATE_RESPONSE`.
 - Диагностические заголовки ответа (`bq5`): `x-ds-trace-id`, `cf-ray`, `hwc-ray`, `x-ds-served-by`.
-- В **Re:seek** реализовано в `DeepSeekTransport.kt` (`SseStreamClient`), `DeepSeekChatEvents.kt`, `DeepSeekDeltaReducer.kt` и `ChatRepository.kt`, включая `resume_stream`, `continue`, `stop_stream` и авто-ресинк при `code 26` / `WIP` (`11`/`24`/`25`). Client headers в `ChatProtocolAdapter.kt` отправляют `x-client-version: 2.10.4` и `User-Agent: DeepSeek/2.10.4 Android/<sdk>`.
+- В **re-next** реализовано в `DeepSeekTransport.kt` (`SseStreamClient`), `DeepSeekChatEvents.kt`, `DeepSeekDeltaReducer.kt` и `ChatRepository.kt`, включая `resume_stream`, `continue`, `stop_stream` и авто-ресинк при `code 26` / `WIP` (`11`/`24`/`25`). Client headers в `ChatProtocolAdapter.kt` отправляют `x-client-version: 2.10.4` и `User-Agent: DeepSeek/2.10.4 Android/<sdk>`.
 
 ## 5. Операционные риски и политика клиента
 

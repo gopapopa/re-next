@@ -42,7 +42,7 @@ import com.example.deepseekclient.ui.LocalSplashLogoAnchor
 import com.example.deepseekclient.ui.ShumeiCaptchaDialog
 import com.example.deepseekclient.ui.SplashLogoAnchor
 import com.example.deepseekclient.ui.SplashOverlay
-import com.example.deepseekclient.widget.ReSeekWidgetActions
+import com.example.deepseekclient.widget.ReNextWidgetActions
 
 class MainActivity : ComponentActivity() {
     private var chatViewModel: ChatViewModel? = null
@@ -138,15 +138,15 @@ class MainActivity : ComponentActivity() {
             viewModel.loadSessionHistory(openSessionId)
         }
         val uri = intent?.data
-        if (uri?.scheme == "reseek" && uri.host == "run") {
+        if (uri?.scheme == "renext" && uri.host == "run") {
             val taskId = uri.getQueryParameter("task")?.trim()
             if (!taskId.isNullOrBlank()) {
                 intent.data = null
                 viewModel.runAutomationNow(taskId)
             }
         }
-        val action = intent?.getStringExtra(ReSeekWidgetActions.EXTRA_ACTION) ?: return
-        intent.removeExtra(ReSeekWidgetActions.EXTRA_ACTION)
+        val action = intent?.getStringExtra(ReNextWidgetActions.EXTRA_ACTION) ?: return
+        intent.removeExtra(ReNextWidgetActions.EXTRA_ACTION)
         viewModel.handleWidgetAction(action)
     }
 

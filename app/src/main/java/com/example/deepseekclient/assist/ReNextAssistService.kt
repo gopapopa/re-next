@@ -27,20 +27,20 @@ import com.example.deepseekclient.MainActivity
 import com.example.deepseekclient.ui.AppI18n
 import com.example.deepseekclient.ui.DeepSeekTheme
 import com.example.deepseekclient.ui.LocalIsEnglish
-import com.example.deepseekclient.widget.ReSeekWidgetActions
+import com.example.deepseekclient.widget.ReNextWidgetActions
 
-class ReSeekVoiceInteractionService : VoiceInteractionService()
+class ReNextVoiceInteractionService : VoiceInteractionService()
 
-class ReSeekVoiceInteractionSessionService : VoiceInteractionSessionService() {
+class ReNextVoiceInteractionSessionService : VoiceInteractionSessionService() {
     override fun onNewSession(args: Bundle?): VoiceInteractionSession =
-        ReSeekVoiceInteractionSession(this)
+        ReNextVoiceInteractionSession(this)
 }
 
 /**
  * Renders the floating assistant directly inside Android's native TYPE_VOICE_INTERACTION window
- * so invoking Re:seek as the Digital Assistant never plays an Activity launch animation.
+ * so invoking re-next as the Digital Assistant never plays an Activity launch animation.
  */
-class ReSeekVoiceInteractionSession(
+class ReNextVoiceInteractionSession(
     private val appContext: Context
 ) : VoiceInteractionSession(appContext) {
     private val owner = SessionComposeOwner()
@@ -109,7 +109,7 @@ class ReSeekVoiceInteractionSession(
                 putExtra(AssistOverlayActivity.EXTRA_OPEN_SESSION_ID, sessionId)
             }
             if (!widgetAction.isNullOrBlank()) {
-                putExtra(ReSeekWidgetActions.EXTRA_ACTION, widgetAction)
+                putExtra(ReNextWidgetActions.EXTRA_ACTION, widgetAction)
             }
         }
         runCatching { appContext.startActivity(intent) }

@@ -291,7 +291,7 @@ fun AuthScreen(
             ) {
                 AuthBrandMark()
                 Text(
-                    text = if (registerMode) tr("Создать аккаунт", "Create account") else tr("Вход в Re:seek", "Sign in to Re:seek"),
+                    text = if (registerMode) tr("Создать аккаунт", "Create account") else tr("Вход в re-next", "Sign in to re-next"),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.SemiBold,
                     color = du.textPrimary

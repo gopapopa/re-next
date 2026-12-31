@@ -24,8 +24,8 @@ object AutomationScheduler {
     const val KEY_RULE_ID = "rule_id"
     const val ACTION_RUN_ALARM = "com.example.deepseekclient.ACTION_RUN_AUTOMATION"
 
-    private fun periodicName(id: String) = "reseek_auto_periodic_$id"
-    private fun onceName(id: String) = "reseek_auto_once_$id"
+    private fun periodicName(id: String) = "renext_auto_periodic_$id"
+    private fun onceName(id: String) = "renext_auto_once_$id"
 
     fun syncAll(context: Context, store: AutomationStore = AutomationStore(context)) {
         store.loadAll().forEach { syncRule(context, it) }

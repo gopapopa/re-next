@@ -118,14 +118,14 @@ private fun saveImageBitmapToGallery(
         ?.substringBeforeLast('.')
         ?.replace(Regex("[^a-zA-Z0-9._-]"), "_")
         ?.takeIf { it.isNotBlank() }
-        ?: "reseek_${System.currentTimeMillis()}"
+        ?: "renext_${System.currentTimeMillis()}"
     val fileName = "$safeBase.jpg"
     val androidBitmap = bitmap.asAndroidBitmap()
     val values = android.content.ContentValues().apply {
         put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, fileName)
         put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
-            put(android.provider.MediaStore.Images.Media.RELATIVE_PATH, android.os.Environment.DIRECTORY_PICTURES + "/ReSeek")
+            put(android.provider.MediaStore.Images.Media.RELATIVE_PATH, android.os.Environment.DIRECTORY_PICTURES + "/ReNext")
             put(android.provider.MediaStore.Images.Media.IS_PENDING, 1)
         }
     }

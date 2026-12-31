@@ -11,12 +11,12 @@ android {
         applicationId = "com.example.deepseekclient"
         minSdk = 26
         targetSdk = 36
-        versionCode = System.getenv("RE_SEEK_VERSION_CODE")
+        versionCode = System.getenv("RE_NEXT_VERSION_CODE")
             ?.trim()
             ?.toIntOrNull()
             ?.takeIf { it > 0 }
             ?: 10
-        versionName = System.getenv("RE_SEEK_VERSION_NAME")
+        versionName = System.getenv("RE_NEXT_VERSION_NAME")
             ?.trim()
             ?.takeIf { it.isNotEmpty() }
             ?: "0.10.0"
@@ -24,7 +24,7 @@ android {
             abiFilters += listOf("arm64-v8a")
         }
     }
-    val releaseKeystoreFile = System.getenv("RE_SEEK_KEYSTORE_PATH")
+    val releaseKeystoreFile = System.getenv("RE_NEXT_KEYSTORE_PATH")
         ?.takeIf { it.isNotBlank() }
         ?.let(::file)
         ?.takeIf { it.isFile }
@@ -32,9 +32,9 @@ android {
         create("release") {
             if (releaseKeystoreFile != null) {
                 storeFile = releaseKeystoreFile
-                storePassword = System.getenv("RE_SEEK_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("RE_SEEK_KEY_ALIAS")
-                keyPassword = System.getenv("RE_SEEK_KEY_PASSWORD")
+                storePassword = System.getenv("RE_NEXT_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("RE_NEXT_KEY_ALIAS")
+                keyPassword = System.getenv("RE_NEXT_KEY_PASSWORD")
             }
         }
     }

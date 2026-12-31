@@ -86,19 +86,19 @@ jobs:
 
       - name: Decode release keystore (if configured)
         env:
-          KEYSTORE_BASE64: ${{ secrets.RE_SEEK_KEYSTORE_BASE64 }}
+          KEYSTORE_BASE64: ${{ secrets.RE_NEXT_KEYSTORE_BASE64 }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-            echo "RE_SEEK_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "RE_NEXT_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
             echo "HAS_RELEASE_KEYSTORE=true" >> "$GITHUB_ENV"
           fi
 
       - name: Build Release APK
         env:
-          RE_SEEK_KEYSTORE_PASSWORD: ${{ secrets.RE_SEEK_KEYSTORE_PASSWORD }}
-          RE_SEEK_KEY_ALIAS: ${{ secrets.RE_SEEK_KEY_ALIAS }}
-          RE_SEEK_KEY_PASSWORD: ${{ secrets.RE_SEEK_KEY_PASSWORD }}
+          RE_NEXT_KEYSTORE_PASSWORD: ${{ secrets.RE_NEXT_KEYSTORE_PASSWORD }}
+          RE_NEXT_KEY_ALIAS: ${{ secrets.RE_NEXT_KEY_ALIAS }}
+          RE_NEXT_KEY_PASSWORD: ${{ secrets.RE_NEXT_KEY_PASSWORD }}
         run: ./gradlew assembleRelease --no-daemon --stacktrace
 
       - name: Ensure Release APK is installable (fallback debug signing)

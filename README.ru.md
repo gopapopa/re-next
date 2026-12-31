@@ -1,4 +1,4 @@
-# Re:seek
+# re-next
 
 [English](README.md) | **Русский**
 
@@ -6,22 +6,22 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2.21-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-1.7.8-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/Bebrazui/Re-Seek?style=flat-square)](https://github.com/Bebrazui/Re-Seek/releases)
-[![Stars](https://img.shields.io/github/stars/Bebrazui/Re-Seek?style=flat-square&logo=github)](https://github.com/Bebrazui/Re-Seek/stargazers)
+[![Release](https://img.shields.io/github/v/release/gopapopa/re-next?style=flat-square)](https://github.com/gopapopa/re-next/releases)
+[![Stars](https://img.shields.io/github/stars/gopapopa/re-next?style=flat-square&logo=github)](https://github.com/gopapopa/re-next/stargazers)
 
-<a href="docs/social-preview.png"><img src="docs/social-preview.png" alt="Re:seek — нативный Android-клиент DeepSeek со встроенным Alpine-агентом" width="100%"/></a>
+<a href="docs/social-preview.png"><img src="docs/social-preview.png" alt="re-next — нативный Android-клиент DeepSeek со встроенным Alpine-агентом" width="100%"/></a>
 
-**Это не обёртка над своим или чужим API и не прокси.** Re:seek — полноценный нативный Android-клиент DeepSeek, **переписанный с нуля** на Kotlin и Jetpack Compose. Он работает напрямую с вашим **официальным аккаунтом DeepSeek** (`chat.deepseek.com`), синхронизирует реальные чаты и историю и общается по родному SSE/WebSocket-протоколу без промежуточных серверов и API-ключей.
+**Это не обёртка над своим или чужим API и не прокси.** re-next — полноценный нативный Android-клиент DeepSeek, **переписанный с нуля** на Kotlin и Jetpack Compose. Он работает напрямую с вашим **официальным аккаунтом DeepSeek** (`chat.deepseek.com`), синхронизирует реальные чаты и историю и общается по родному SSE/WebSocket-протоколу без промежуточных серверов и API-ключей.
 
 Поверх функциональности официального клиента добавлены встроенный shell-агент в Alpine Linux (`proot`), управление телефоном через Shizuku, системный плавающий оверлей Digital Assistant, Live Voice и нативный голосовой ввод/озвучка, декларативные HTTPS-коннекторы, выборочная память между чатами, автоматизации по расписанию и песочница для HTML/SVG-артефактов.
 
-**[Скачать последний APK (`v0.9.0`)](https://github.com/Bebrazui/Re-Seek/releases/latest)** · **Официальный аккаунт DeepSeek · Без API-ключей и прокси · Без аналитики и crash-телеметрии (только официальные проверки Shumei/HIF) · Android 8.0+ (`arm64-v8a`) · MIT**
+**[Скачать последний APK (`v0.9.0`)](https://github.com/gopapopa/re-next/releases/latest)** · **Официальный аккаунт DeepSeek · Без API-ключей и прокси · Без аналитики и crash-телеметрии (только официальные проверки Shumei/HIF) · Android 8.0+ (`arm64-v8a`) · MIT**
 
-> Если Re:seek вам полезен, поставьте **[звезду репозиторию](https://github.com/Bebrazui/Re-Seek/stargazers)** — это помогает другим Android- и AI-разработчикам находить проект.
+> Если re-next вам полезен, поставьте **[звезду репозиторию](https://github.com/gopapopa/re-next/stargazers)** — это помогает другим Android- и AI-разработчикам находить проект.
 
 ---
 
-## Чем Re:seek отличается
+## Чем re-next отличается
 
 - **Shell-агент в Alpine Linux (`proot`):** инструменты `shell`, `bg` и `analys` внутри встроенного `aarch64`-рутфса Alpine (`ash`, `apk`, доступ к `/sdcard`, **без лимита шагов** — цикл завершается, когда модель перестаёт вызывать инструменты или повторяет уже полученные результаты, автоматическое восстановление через `resume_stream` / `continue`, пересинхронизация сессии при `code 26`, кликабельные карточки файлов и папок с авто-ZIP). Модель сама запускает команды, правит файлы и отдаёт артефакты прямо в чат.
 - **Субагенты (Настройки → Основное → Рискованные):** инструмент `subagent(task, title?)` открывает независимые дочерние сессии с полным набором `shell`/`bg`/`analys`/скиллов/коннекторов и без подтверждений; несколько вызовов `subagent` в одном ответе выполняются параллельно (до 4 одновременно), каждый в своей сессии чата, а главному агенту возвращается только итоговый результат.
@@ -31,8 +31,8 @@
 - **Экспорт чата:** любой чат (включая открытые из офлайн-кэша) можно сохранить в «Загрузки» как Markdown, JSON, HTML или простой текст из меню чата — вместе с размышлениями и вызовами инструментов.
 - **Автосохранение черновика:** неотправленный промпт сохраняется как черновик и восстанавливается при следующем запуске.
 - **Управление телефоном через Shizuku (`shizuku_adb`):** встроенный коннектор на Shizuku 13 (`bindUserService`, UID 2000), который сжимает многословные 40-КБ дампы `uiautomator` прямо на устройстве в индексированную карту UI на ~400 токенов (`tap` по ID элемента, Unicode-ввод `type`, `swipe`, `key`, `open`, `shell` и одноходовой `refresh`).
-- **Системный Digital Assistant и виджет:** назначьте Re:seek ассистентом по умолчанию (`VoiceInteractionService` + `ACTION_ASSIST`), чтобы вызывать плавающую панель команд поверх любого приложения, или запускайте новый чат, временный чат и Live Voice прямо с домашнего виджета.
-- **Автоматизации по расписанию и слэш-команды:** правила на WorkManager (периодические, ≥ 15 мин) и AlarmManager (ежедневно по времени) с HTTPS-пречеком (SHA-256 + ключевое слово), диплинком `reseek://run?task=<id>` и инструментами `automation.create` / `list` / `delete` из чата. Слэш-команды `/automation` и `/<skill_id>` с автодополнением.
+- **Системный Digital Assistant и виджет:** назначьте re-next ассистентом по умолчанию (`VoiceInteractionService` + `ACTION_ASSIST`), чтобы вызывать плавающую панель команд поверх любого приложения, или запускайте новый чат, временный чат и Live Voice прямо с домашнего виджета.
+- **Автоматизации по расписанию и слэш-команды:** правила на WorkManager (периодические, ≥ 15 мин) и AlarmManager (ежедневно по времени) с HTTPS-пречеком (SHA-256 + ключевое слово), диплинком `renext://run?task=<id>` и инструментами `automation.create` / `list` / `delete` из чата. Слэш-команды `/automation` и `/<skill_id>` с автодополнением.
 - **Agent Skills и память проекта:** изолированные в vault скиллы, подгружаемые по требованию через `skill.load` или `/<skill_id>`, проектный `facts.md`, выборочная память между чатами, пространства и полнотекстовый поиск по сообщениям.
 - **Live Voice и нативный TTS:** полно­дуплексный голосовой режим по WebSocket с VAD-шумодавом (high-pass 180 Гц + ZCR + crest-factor) и barge-in, плюс кнопка **Озвучить/Стоп** на любом сообщении через нативный TTS-поток DeepSeek.
 - **Цитирование из выделения и временный чат:** выделите фрагмент сообщения — рядом с «Копировать» появится нативная кнопка **Цитата**; включите **Временный чат**, чтобы отключить память/индексацию и удалить сессию при выходе.
@@ -53,13 +53,13 @@
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/skills.png" width="250" alt="Экран Agent Skills"/> | <img src="docs/screenshots/settings.png" width="250" alt="Экран настроек"/> | <img src="docs/screenshots/stats.png" width="250" alt="Экран статистики токенов"/> |
 
-*Снято на Vivo V2405A (Android 17), Re:seek `v0.7.0`.*
+*Снято на Vivo V2405A (Android 17), re-next `v0.7.0`.*
 
 ---
 
-## Re:seek против официального приложения DeepSeek для Android
+## re-next против официального приложения DeepSeek для Android
 
-| Возможность | Re:seek | Официальное приложение DeepSeek |
+| Возможность | re-next | Официальное приложение DeepSeek |
 | --- | :---: | :---: |
 | Открытый исходный код (MIT) | Да | Нет |
 | Чат, рассуждения, веб-поиск, загрузка файлов (паритет протокола 2.10.1–2.10.4) | Да | Да |
@@ -87,7 +87,7 @@ flowchart TD
     REPO --> NET["Transport & Protocol\nDeepSeekTransport · SseStreamClient · DeepSeekDeltaReducer · DeepSeekPowSolver"]
     TOOLS --> ALPINE["Alpine proot Runtime\nAlpineShellRuntime"]
     TOOLS --> CONN["Connectors & Shizuku\nConnectorRepository · ConnectorRuntime · ShizukuPhoneBridge"]
-    UI --> PREVIEW["Sandboxed Preview & Widgets\nArtifactPreview · MarkdownText · ReSeekWidgetProvider"]
+    UI --> PREVIEW["Sandboxed Preview & Widgets\nArtifactPreview · MarkdownText · ReNextWidgetProvider"]
 ```
 
 ### Модули
@@ -110,14 +110,14 @@ flowchart TD
 
 ### Вариант 1: установить готовый APK
 
-1. Откройте [GitHub Releases](https://github.com/Bebrazui/Re-Seek/releases/latest).
-2. Скачайте `Re-seek-v0.7.0-arm64.apk` (Android 8.0+ / `arm64-v8a`).
+1. Откройте [GitHub Releases](https://github.com/gopapopa/re-next/releases/latest).
+2. Скачайте `re-next-v0.7.0-arm64.apk` (Android 8.0+ / `arm64-v8a`).
 3. Установите на устройство и войдите в свой аккаунт DeepSeek.
 
 ### Вариант 2: установка через Obtainium (автообновления)
 
 1. Установите [Obtainium](https://github.com/ImranR98/Obtainium).
-2. Нажмите **Add App** и вставьте `https://github.com/Bebrazui/Re-Seek`.
+2. Нажмите **Add App** и вставьте `https://github.com/gopapopa/re-next`.
 3. Obtainium будет отслеживать GitHub-релизы и сам предлагать обновления.
 
 ### Вариант 3: собрать из исходников
@@ -136,7 +136,7 @@ flowchart TD
 ```
 
 Для подписи release-сборки через Gradle задайте:
-`RE_SEEK_KEYSTORE_PATH`, `RE_SEEK_KEYSTORE_PASSWORD`, `RE_SEEK_KEY_ALIAS`, `RE_SEEK_KEY_PASSWORD`.
+`RE_NEXT_KEYSTORE_PATH`, `RE_NEXT_KEYSTORE_PASSWORD`, `RE_NEXT_KEY_ALIAS`, `RE_NEXT_KEY_PASSWORD`.
 
 ### Совместимость
 
@@ -158,12 +158,12 @@ flowchart TD
 
 ## Участие в разработке
 
-Issues и pull requests приветствуются. См. [CONTRIBUTING.md](CONTRIBUTING.md) — сборка, стиль кода и чек-лист тестов/линта. По вопросам безопасности следуйте [SECURITY.md](SECURITY.md). Обсуждения — в [GitHub Discussions](https://github.com/Bebrazui/Re-Seek/discussions).
+Issues и pull requests приветствуются. См. [CONTRIBUTING.md](CONTRIBUTING.md) — сборка, стиль кода и чек-лист тестов/линта. По вопросам безопасности следуйте [SECURITY.md](SECURITY.md). Обсуждения — в [GitHub Discussions](https://github.com/gopapopa/re-next/discussions).
 
 Если проект нравится:
 
-- **[Поставьте звезду](https://github.com/Bebrazui/Re-Seek/stargazers)** — это помогает другим находить Re:seek.
-- **[Следите за релизами](https://github.com/Bebrazui/Re-Seek/releases)** — чтобы получать новые APK.
+- **[Поставьте звезду](https://github.com/gopapopa/re-next/stargazers)** — это помогает другим находить re-next.
+- **[Следите за релизами](https://github.com/gopapopa/re-next/releases)** — чтобы получать новые APK.
 - Делитесь опытом и идеями в Discussions.
 
 ---

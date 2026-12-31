@@ -1,4 +1,4 @@
-﻿# Re:seek
+﻿# re-next
 
 **English** | [Русский](README.ru.md)
 
@@ -6,22 +6,22 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2.21-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-1.7.8-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/Bebrazui/Re-Seek?style=flat-square)](https://github.com/Bebrazui/Re-Seek/releases)
-[![Stars](https://img.shields.io/github/stars/Bebrazui/Re-Seek?style=flat-square&logo=github)](https://github.com/Bebrazui/Re-Seek/stargazers)
+[![Release](https://img.shields.io/github/v/release/gopapopa/re-next?style=flat-square)](https://github.com/gopapopa/re-next/releases)
+[![Stars](https://img.shields.io/github/stars/gopapopa/re-next?style=flat-square&logo=github)](https://github.com/gopapopa/re-next/stargazers)
 
-<a href="docs/social-preview.png"><img src="docs/social-preview.png" alt="Re:seek — native Android client for DeepSeek with an on-device Alpine agent" width="100%"/></a>
+<a href="docs/social-preview.png"><img src="docs/social-preview.png" alt="re-next — native Android client for DeepSeek with an on-device Alpine agent" width="100%"/></a>
 
-**Not an API wrapper or third-party proxy.** Re:seek is a full native Android client for DeepSeek **rewritten from scratch** in Kotlin and Jetpack Compose. It signs in directly to your **official DeepSeek account** (`chat.deepseek.com`), syncs your real chats and history, and speaks the official SSE/WebSocket protocol natively — with no custom backend, no API keys, and no intermediaries.
+**Not an API wrapper or third-party proxy.** re-next is a full native Android client for DeepSeek **rewritten from scratch** in Kotlin and Jetpack Compose. It signs in directly to your **official DeepSeek account** (`chat.deepseek.com`), syncs your real chats and history, and speaks the official SSE/WebSocket protocol natively — with no custom backend, no API keys, and no intermediaries.
 
 On top of the official client foundation, it adds an embedded Alpine Linux `proot` shell agent, Shizuku phone automation, a system Digital Assistant floating overlay, Live Voice and native ASR/TTS, declarative HTTPS connectors, selective cross-chat memory, scheduled automations, and sandboxed HTML/SVG artifact previews.
 
-**[Download Latest APK (`v0.9.0`)](https://github.com/Bebrazui/Re-Seek/releases/latest)** · **Official DeepSeek accounts · No API keys or proxy server · No analytics telemetry (official Shumei/HIF checks only) · Android 8.0+ (`arm64-v8a`) · MIT**
+**[Download Latest APK (`v0.9.0`)](https://github.com/gopapopa/re-next/releases/latest)** · **Official DeepSeek accounts · No API keys or proxy server · No analytics telemetry (official Shumei/HIF checks only) · Android 8.0+ (`arm64-v8a`) · MIT**
 
-> If Re:seek is useful to you, please **[star the repository](https://github.com/Bebrazui/Re-Seek/stargazers)** — it helps other Android and AI-agent developers find the project.
+> If re-next is useful to you, please **[star the repository](https://github.com/gopapopa/re-next/stargazers)** — it helps other Android and AI-agent developers find the project.
 
 ---
 
-## Why Re:seek
+## Why re-next
 
 - **Alpine Linux `proot` Shell Agent:** Streamlined `shell`, `bg`, and `analys` tools inside an embedded `aarch64` Alpine rootfs (`ash`, `apk`, `/sdcard` access, **no step limit** — the loop ends when the model stops calling tools or keeps repeating already-seen outputs, automatic `resume_stream` / `continue` recovery, `code 26` session resync, clickable file/folder cards with auto-ZIP download). The model runs commands, edits files, and returns artifacts directly in chat.
 - **Subagents (Settings → General → Risky):** the `subagent(task, title?)` tool opens independent child sessions with full `shell`/`bg`/`analys`/skills/connector tools and no confirmation; several `subagent` calls in one reply run in parallel (up to 4 at once), each in its own chat session, and only the final result is returned to the main agent.
@@ -31,8 +31,8 @@ On top of the official client foundation, it adds an embedded Alpine Linux `proo
 - **Chat Export:** any chat (including ones opened from the offline cache) can be saved to Downloads as Markdown, JSON, HTML or plain text from the chat menu, with reasoning and tool calls included.
 - **Composer Draft Autosave:** an unsent prompt is kept as a draft and restored on the next launch.
 - **Phone Control via Shizuku (`shizuku_adb`):** Built-in connector powered by Shizuku 13 (`bindUserService`, UID 2000) that compresses verbose 40 KB `uiautomator` dumps on-device into an indexed ~400-token UI map (`tap` by element ID, Unicode `type`, `swipe`, `key`, `open`, `shell`, and single-turn `refresh`).
-- **System Digital Assistant & Home Widget:** Register Re:seek as Android's default Digital Assistant (`VoiceInteractionService` + `ACTION_ASSIST`) to summon a floating command dock over any app with a monochrome deforming-grid reveal, or launch new chat, temporary chat, and Live Voice straight from the home screen widget.
-- **Scheduled Automations & Slash Commands:** WorkManager (periodic, ≥ 15 min) and AlarmManager (daily) rules with HTTPS pre-checks (SHA-256 + keyword), `reseek://run?task=<id>` deep links, and `automation.create` / `list` / `delete` tools callable from chat. `/automation` and `/<skill_id>` slash commands with autocomplete.
+- **System Digital Assistant & Home Widget:** Register re-next as Android's default Digital Assistant (`VoiceInteractionService` + `ACTION_ASSIST`) to summon a floating command dock over any app with a monochrome deforming-grid reveal, or launch new chat, temporary chat, and Live Voice straight from the home screen widget.
+- **Scheduled Automations & Slash Commands:** WorkManager (periodic, ≥ 15 min) and AlarmManager (daily) rules with HTTPS pre-checks (SHA-256 + keyword), `renext://run?task=<id>` deep links, and `automation.create` / `list` / `delete` tools callable from chat. `/automation` and `/<skill_id>` slash commands with autocomplete.
 - **Agent Skills & Project Memory:** Vault-isolated skills loaded on demand via `skill.load` or `/<skill_id>`, per-workspace `facts.md`, selective cross-chat memory, workspaces, and full-text message search.
 - **Live Voice & Native TTS:** Full-duplex WebSocket voice mode with 180 Hz high-pass + ZCR + crest-factor VAD noise gate and barge-in, plus one-tap **Speak/Stop** on any message via DeepSeek's native TTS stream.
 - **Native Selection Quote Reply & Temporary Chat:** Highlight any fragment in a message to get a native **Quote** button right next to Copy in Android's floating toolbar, or toggle **Temporary Chat** to skip memory injection/indexing and delete the session on exit.
@@ -53,13 +53,13 @@ On top of the official client foundation, it adds an embedded Alpine Linux `proo
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/skills.png" width="250" alt="Agent Skills screen"/> | <img src="docs/screenshots/settings.png" width="250" alt="Settings screen"/> | <img src="docs/screenshots/stats.png" width="250" alt="Token statistics screen"/> |
 
-*Captured on Vivo V2405A (Android 17) with Re:seek `v0.7.0`.*
+*Captured on Vivo V2405A (Android 17) with re-next `v0.7.0`.*
 
 ---
 
-## Re:seek vs the Official DeepSeek Android App
+## re-next vs the Official DeepSeek Android App
 
-| Capability | Re:seek | Official DeepSeek app |
+| Capability | re-next | Official DeepSeek app |
 | --- | :---: | :---: |
 | Open source (MIT) | Yes | No |
 | Chat, reasoning, web search, file upload (protocol parity with 2.10.1–2.10.4) | Yes | Yes |
@@ -87,7 +87,7 @@ flowchart TD
     REPO --> NET["Transport & Protocol\nDeepSeekTransport · SseStreamClient · DeepSeekDeltaReducer · DeepSeekPowSolver"]
     TOOLS --> ALPINE["Alpine proot Runtime\nAlpineShellRuntime"]
     TOOLS --> CONN["Connectors & Shizuku\nConnectorRepository · ConnectorRuntime · ShizukuPhoneBridge"]
-    UI --> PREVIEW["Sandboxed Preview & Widgets\nArtifactPreview · MarkdownText · ReSeekWidgetProvider"]
+    UI --> PREVIEW["Sandboxed Preview & Widgets\nArtifactPreview · MarkdownText · ReNextWidgetProvider"]
 ```
 
 ### Modules
@@ -110,14 +110,14 @@ flowchart TD
 
 ### Option 1: Install Prebuilt APK
 
-1. Open [GitHub Releases](https://github.com/Bebrazui/Re-Seek/releases/latest).
-2. Download `Re-seek-v0.7.0-arm64.apk` (Android 8.0+ / `arm64-v8a`).
+1. Open [GitHub Releases](https://github.com/gopapopa/re-next/releases/latest).
+2. Download `re-next-v0.7.0-arm64.apk` (Android 8.0+ / `arm64-v8a`).
 3. Install on your device and sign in with your DeepSeek account.
 
 ### Option 2: Install via Obtainium (auto-updates)
 
 1. Install [Obtainium](https://github.com/ImranR98/Obtainium).
-2. Tap **Add App** and paste `https://github.com/Bebrazui/Re-Seek`.
+2. Tap **Add App** and paste `https://github.com/gopapopa/re-next`.
 3. Obtainium will track GitHub releases and offer updates automatically.
 
 ### Option 3: Build from Source
@@ -136,7 +136,7 @@ flowchart TD
 ```
 
 To sign a release build via Gradle, export:
-`RE_SEEK_KEYSTORE_PATH`, `RE_SEEK_KEYSTORE_PASSWORD`, `RE_SEEK_KEY_ALIAS`, `RE_SEEK_KEY_PASSWORD`.
+`RE_NEXT_KEYSTORE_PATH`, `RE_NEXT_KEYSTORE_PASSWORD`, `RE_NEXT_KEY_ALIAS`, `RE_NEXT_KEY_PASSWORD`.
 
 ### Compatibility
 
@@ -158,12 +158,12 @@ To sign a release build via Gradle, export:
 
 ## Contributing
 
-Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for build instructions, code style, and the test/lint checklist. For security reports, follow [SECURITY.md](SECURITY.md). Join the conversation in [GitHub Discussions](https://github.com/Bebrazui/Re-Seek/discussions).
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for build instructions, code style, and the test/lint checklist. For security reports, follow [SECURITY.md](SECURITY.md). Join the conversation in [GitHub Discussions](https://github.com/gopapopa/re-next/discussions).
 
 If you like the project:
 
-- **[Star the repository](https://github.com/Bebrazui/Re-Seek/stargazers)** to help others discover it.
-- **[Watch releases](https://github.com/Bebrazui/Re-Seek/releases)** to get new APK builds.
+- **[Star the repository](https://github.com/gopapopa/re-next/stargazers)** to help others discover it.
+- **[Watch releases](https://github.com/gopapopa/re-next/releases)** to get new APK builds.
 - Share your setup and feedback in Discussions.
 
 ---

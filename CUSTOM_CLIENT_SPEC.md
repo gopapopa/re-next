@@ -1,6 +1,6 @@
-# DeepSeek Android (`2.10.1`–`2.10.4`) — спецификация протокола для Re:seek
+# DeepSeek Android (`2.10.1`–`2.10.4`) — спецификация протокола для re-next
 
-> Контракты восстановлены по декомпиляции официального APK `com.deepseek.chat` (`2.10.1` / `304`), проверены на паритет с `2.10.4` (`310`) и подтверждены в реальной работе клиента **Re:seek** (`v0.5.0`). Серверные политики, лимиты и remote-config могут меняться на стороне DeepSeek независимо от версии APK.
+> Контракты восстановлены по декомпиляции официального APK `com.deepseek.chat` (`2.10.1` / `304`), проверены на паритет с `2.10.4` (`310`) и подтверждены в реальной работе клиента **re-next** (`v0.5.0`). Серверные политики, лимиты и remote-config могут меняться на стороне DeepSeek независимо от версии APK.
 
 ## 1. Исходный артефакт и паритет версий
 
@@ -9,7 +9,7 @@
 | Package ID | `com.deepseek.chat` |
 | Базовый разбор | `2.10.1` (`versionCode 304`) |
 | Актуальная сверка | `2.10.4` (`versionCode 310`) — 0 изменений по API (83/83 маршрута), 0 новых заголовков, 0 новых UI-строк (785/785); изменилась только нативная библиотека `libandroidx.graphics.path.so` |
-| minSdk / targetSdk (официальный APK) | `32` / `36` (`Re:seek`: `minSdk 26`, `targetSdk 36`) |
+| minSdk / targetSdk (официальный APK) | `32` / `36` (`re-next`: `minSdk 26`, `targetSdk 36`) |
 | Основной API host | `chat.deepseek.com` |
 | HTTP stack (официальный APK) | Ktor + OkHttp 4.12.0 |
 | Локальные хранилища (официальный APK) | MMKV (`key_user_info`), WCDB |
@@ -20,7 +20,7 @@
 - **Авторизация:** `Authorization: Bearer <token>`.
   - Токен приходит в `UsersLoginResponseBizData` (`r2c` / `p2c`) → `user` (`ServerUserInfo`, `p7a` / `n7a`, поле `token`).
   - В официальном клиенте хранится в MMKV (`key_user_info`) и подставляется Ktor bearer-провайдером `y7a` из `rz.a`.
-  - В **Re:seek** токен и опциональный `mfa_ticket` шифруются в Android Keystore (`AES-256-GCM`), `allowBackup=false`; `DeepSeekTransport` добавляет `Authorization: Bearer` только на `chat.deepseek.com`, исключая маршруты логина и регистрации.
+  - В **re-next** токен и опциональный `mfa_ticket` шифруются в Android Keystore (`AES-256-GCM`), `allowBackup=false`; `DeepSeekTransport` добавляет `Authorization: Bearer` только на `chat.deepseek.com`, исключая маршруты логина и регистрации.
   - Вхождения `x-auth-token` в APK относятся к телеметрии ByteDance/APM и не используются в chat API.
 
 ## 3. Заголовки клиента
@@ -51,16 +51,16 @@
 - `/api/v0/users/mobile_reset_password`, `/api/v0/users/email_reset_password`
 - `/api/v0/users/rebind_mobile/finish`, `/api/v0/users/oauth/wechat/mobile_verification`
 
-Алгоритм (подтверждён и реализован в Re:seek):
+Алгоритм (подтверждён и реализован в re-next):
 1. Генерируются случайные 16-байтный ключ AES-128 и 16-байтный IV.
 2. Тело запроса шифруется `AES/CBC/PKCS5Padding`.
 3. 32 байта (`key || iv`) оборачиваются публичным RSA-ключом сервера (`RSA-OAEP`, `SHA-256`, `MGF1-SHA256`) и передаются в заголовке `x-request-encryption-key`.
 
 ## 5. Proof-of-Work и антифрод
 
-- **Chat PoW (`X-DS-PoW-Response`):** challenge запрашивается через `POST /api/v0/chat/create_pow_challenge`, решается алгоритмом `DeepSeekHashV1` (`DeepSeekPowSolver` в Re:seek) и прикладывается к `completion`, `regenerate`, `edit_message` и `continue`.
+- **Chat PoW (`X-DS-PoW-Response`):** challenge запрашивается через `POST /api/v0/chat/create_pow_challenge`, решается алгоритмом `DeepSeekHashV1` (`DeepSeekPowSolver` в re-next) и прикладывается к `completion`, `regenerate`, `edit_message` и `continue`.
 - **Guest PoW (`X-DS-Guest-Pow-Response`):** отдельный плагин `GuestPow` (`cs3` / `bs3` / `ivb`) для `register`, `register_by_mobile`, `login_by_mobile_sms`, `oauth/google/login`, `create_sms_verification_code`, `create_email_verification_code`, `mfa/create_verification_code`.
-- **Антифрод и CAPTCHA:** официальный APK использует `com.ishumei.smantifraud` и hCaptcha по серверным флагам (`should_use_sm_device_id`, `hcaptcha_enabled`, `enable_google_sign_in_captcha`). Re:seek интегрирует нативный модуль `shumei/` и интерактивное прохождение проверок без обхода защит.
+- **Антифрод и CAPTCHA:** официальный APK использует `com.ishumei.smantifraud` и hCaptcha по серверным флагам (`should_use_sm_device_id`, `hcaptcha_enabled`, `enable_google_sign_in_captcha`). re-next интегрирует нативный модуль `shumei/` и интерактивное прохождение проверок без обхода защит.
 
 ## 6. Карта маршрутов API
 
@@ -89,8 +89,8 @@
 - Ответ приходит как `text/event-stream`; таймаут чтения задаётся заголовком `x-ds-sse-heartbeat-timeout-secs` (по умолчанию 10 с).
 - Парсер (`kv1.A` → `SseStreamClient` в `DeepSeekTransport.kt`) читает строки `event:` и `data:`, диспатчит каждый `data:` кадр немедленно и сбрасывает имя события.
 - Именованные события:
-  - **обрабатываются в Re:seek (`DeepSeekChatEvents.kt`):** `ready`, `title`, `toast`, `close`, `finish`;
-  - **восстановлены из схемы APK (`cy1.a`), но в Re:seek не используются** (попадают в `DeepSeekChatEvent.Other`): `hint`, `update_chat_status`, `update_session`, `update_parent_message`, `update_file`, `check_client_update`, `auto_tts_capability`.
+  - **обрабатываются в re-next (`DeepSeekChatEvents.kt`):** `ready`, `title`, `toast`, `close`, `finish`;
+  - **восстановлены из схемы APK (`cy1.a`), но в re-next не используются** (попадают в `DeepSeekChatEvent.Other`): `hint`, `update_chat_status`, `update_session`, `update_parent_message`, `update_file`, `check_client_update`, `auto_tts_capability`.
 - Безымянные кадры — `DeltaCommand` (`p` — slash-путь, `o` — операция `SET` / `APPEND` / `BATCH`, `v` — значение). `BATCH` наследует `p` и `o` (по умолчанию `SET`).
 - Дерево `response/fragments` разделяет фрагменты типов `THINK`, `SEARCH` / `TOOL_SEARCH` (источники и индексы для `[reference:N]` / `[citation:N]`) и `RESPONSE` / `TEMPLATE_RESPONSE`. Реализовано в `DeepSeekDeltaReducer.kt` с эмит-интервалом 16 мс (60 Гц).
 
@@ -105,12 +105,12 @@
 
 | Компонент | Статус |
 |---|---|
-| `Authorization: Bearer` и Keystore-хранение сессии | Подтверждено и работает в Re:seek |
-| `RequestBodyEncryption` (AES-CBC + RSA-OAEP) | Подтверждено и работает в Re:seek |
-| `ChatPoW` (`DeepSeekHashV1`) и `GuestPow` | Подтверждено и работает в Re:seek |
-| SSE-фрейминг, `DeltaCommand` (`SET`/`APPEND`/`BATCH`), `SEARCH`/`THINK` цитаты | Подтверждено и работает в Re:seek |
-| `resume_stream`, `continue`, `stop_stream`, авто-ресинк на `code 26` / `WIP` | Подтверждено и работает в Re:seek |
-| Live Voice (`/api/v0/asr/ws`) и нативный TTS (`/api/v0/chat/tts/`) | Подтверждено и работает в Re:seek |
-| `/api/v0/chat/status` квоты и обработка ошибок лимитов | Подтверждено и работает в Re:seek |
+| `Authorization: Bearer` и Keystore-хранение сессии | Подтверждено и работает в re-next |
+| `RequestBodyEncryption` (AES-CBC + RSA-OAEP) | Подтверждено и работает в re-next |
+| `ChatPoW` (`DeepSeekHashV1`) и `GuestPow` | Подтверждено и работает в re-next |
+| SSE-фрейминг, `DeltaCommand` (`SET`/`APPEND`/`BATCH`), `SEARCH`/`THINK` цитаты | Подтверждено и работает в re-next |
+| `resume_stream`, `continue`, `stop_stream`, авто-ресинк на `code 26` / `WIP` | Подтверждено и работает в re-next |
+| Live Voice (`/api/v0/asr/ws`) и нативный TTS (`/api/v0/chat/tts/`) | Подтверждено и работает в re-next |
+| `/api/v0/chat/status` квоты и обработка ошибок лимитов | Подтверждено и работает в re-next |
 | Паритет протокола с APK `2.10.4` (`versionCode 310`) | Проверено (0 изменений API/заголовков) |
 | Серверные антифрод-пороги и политика блокировок | Закрытая серверная логика (не подлежит обходу) |

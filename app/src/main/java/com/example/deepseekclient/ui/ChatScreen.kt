@@ -409,7 +409,7 @@ fun ChatScreen(
 
     fun shareConversation() {
         if (viewModel.messages.isEmpty()) return
-        val title = viewModel.session?.title?.takeIf { it.isNotBlank() } ?: "Re:seek"
+        val title = viewModel.session?.title?.takeIf { it.isNotBlank() } ?: "re-next"
         viewModel.createShareLinkForCurrentChat { result ->
             val shareText = result.getOrNull()?.shareUrl ?: "# $title\n\n${formatConversationText()}"
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
